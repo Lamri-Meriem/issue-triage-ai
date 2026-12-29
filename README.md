@@ -1,4 +1,3 @@
-
 # issue-triage-ai
 
 An AI tool that reads GitHub issues and classifies them as **bug**, **feature** or **question**, using NLP and the GitHub REST API.
@@ -24,6 +23,14 @@ pip install requests transformers torch
 python triage.py --repo huggingface/datasets --limit 20
 ```
 
+Options:
+
+- `--repo`: the repository to read (default: `huggingface/datasets`)
+- `--limit`: the number of issues (default: 20)
+- `--output`: the CSV file name (default: `predictions.csv`)
+
+If you set a `GITHUB_TOKEN` environment variable, the script uses it to get a higher GitHub API limit.
+
 ## Status
 
 In development. v1 is a zero-shot baseline that has not been formally evaluated yet. It tends to confuse some bug reports with feature requests or questions.
@@ -34,4 +41,3 @@ In development. v1 is a zero-shot baseline that has not been formally evaluated 
 - [ ] v2: fine-tuned model, evaluated against v1
 - [ ] v3: duplicate issue detection
 - [ ] v4: GitHub Action that labels new issues
-'@ | Set-Content README.md -Encoding ascii
